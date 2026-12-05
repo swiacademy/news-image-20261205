@@ -28,12 +28,11 @@ SEA = "#7fa3b5"
 SKY = "#dce8ef"
 TINT = "#f4ede0"
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "news-image-entry", "assets")
-NCBOLD = os.path.join(ASSETS, "NewsCycle-Bold.ttf")
 GEORGIA_B = "/System/Library/Fonts/Supplemental/Georgia Bold.ttf"
 GEORGIA = "/System/Library/Fonts/Supplemental/Georgia.ttf"
 HELV = "/System/Library/Fonts/Helvetica.ttc"
+
+NCBOLD = GEORGIA_B
 
 
 def F(path, size):
@@ -54,21 +53,21 @@ FORTHOOD = ("US · JUSTICE", "Fort Hood set for first military execution since 1
 
 GRID = [
     ("ASIA · DISASTER", "China tunnel fire kills 26",
-     "A blaze inside a highway traffic tunnel; state media confirms the death toll as crews work the scene.", "BBC", "OFFICIAL"),
+     "A blaze inside a highway traffic tunnel; state media confirms the death toll as crews work the scene.", "BBC", "REPORTED"),
     ("UK · SECURITY", "MI6 chief warns of AI peril",
-     "Britain's spy chief says artificial intelligence brings new threats and calls conflict with Russia not inevitable.", "Reuters", "CONFIRMED"),
+     "Britain's spy chief says artificial intelligence brings new threats and calls conflict with Russia not inevitable.", "Reuters", "REPORTED"),
     ("SOUTH ASIA · ATTACK", "Hostages taken at Pakistan mine",
-     "Fighters attacked the Reko Diq copper-gold project; at least five people were killed, officials say.", "Al Jazeera", "CONFIRMED"),
+     "Fighters attacked the Reko Diq copper-gold project; at least five people were killed, officials say.", "Al Jazeera", "REPORTED"),
     ("MIDDLE EAST · GAZA", "Gaza battles floodwaters, disease",
-     "Heavy rains swamp displacement camps; medics warn of illness as the blockade strains aid deliveries.", "Al Jazeera", "CONFIRMED"),
+     "Heavy rains swamp displacement camps; medics warn of illness as the blockade strains aid deliveries.", "Al Jazeera", "REPORTED"),
     ("CRYPTO · MARKETS", "Bitcoin tumbles below $50,000",
      "The coin slid to a two-year low near $49,700 as AI advances spread anxiety about the security of cryptocurrencies.", "AP · BBC", "CONFIRMED"),
     ("BUSINESS · CHIPS", "TSMC breaks ground in Arizona",
-     "The chipmaker advances its $100 billion US expansion as officials attend the groundbreaking ceremony.", "Reuters · Al Jazeera", "OFFICIAL"),
+     "TSMC breaks ground in Arizona chip plant; the firm denies adding $100bn to its US plan.", "Reuters · Al Jazeera", "OFFICIAL"),
     ("NORTH AFRICA · MIGRANTS", "23 migrants die off Tunisia",
-     "Four children were among those found dead after a boat capsized near Mahdia, the maritime guard says.", "Al Jazeera", "OFFICIAL"),
+     "Four children were among those found dead after a boat capsized near Mahdia, the maritime guard says.", "Al Jazeera", "REPORTED"),
     ("OCEANIA · WEATHER", "Sydney bakes in fire-season heat",
-     "The first major heatwave of Australia's bushfire season pushes 40C warnings across New South Wales.", "Al Jazeera", "OFFICIAL"),
+     "Sydney swelters through its first major bushfire-season heatwave as warnings spread across New South Wales.", "Al Jazeera", "REPORTED"),
 ]
 
 ALSO = [
@@ -107,7 +106,7 @@ TIMELINE = ["03:00  F-16 down near Hormuz",
 
 NUMBERS = [("1.1M", "Gambia voters", 1), ("26", "dead, China tunnel fire", 4),
            ("5", "killed at Pakistan mine", 6), ("23", "migrants lost off Tunisia", 10),
-           ("$50k", "bitcoin falls below", 8), ("$100bn", "TSMC Arizona plan", 9)]
+           ("$50k", "bitcoin falls below", 8)]
 
 # story-number -> map pin position (fractions of map box)
 PINS = {1: (0.30, 0.62), 2: (0.615, 0.47), 3: (0.235, 0.40), 4: (0.80, 0.45),
@@ -186,7 +185,7 @@ def scene_gambia(d, x, y, w, h):
         px = x + w * 0.52 + i * 17
         d.ellipse([px, y + 20, px + 10, y + 30], fill=INK)
         d.polygon([(px + 5, y + 30), (px - 1, y + 52), (px + 11, y + 52)], fill=INK)
-    text(d, x + 8, y + h - 16, "POLLS OPEN 08:00 - 17:00 UTC", F(NCBOLD, 8), "#4a5a66")
+    text(d, x + 8, y + h - 8, "POLLS OPEN 08:00 - 17:00 UTC", F(NCBOLD, 8), "#4a5a66")
 
 
 def scene_hormuz(d, x, y, w, h):
@@ -307,16 +306,16 @@ def main():
     f_top = F(NCBOLD, 12)
     f_mast = F(GEORGIA_B, 54)
     f_deck = F(NCBOLD, 11)
-    f_cat = F(NCBOLD, 10)
-    f_head = F(GEORGIA_B, 15)
-    f_why = F(GEORGIA, 9)
-    f_gridhead = F(GEORGIA_B, 12)
-    f_body = F(HELV, 9)
-    f_meta = F(HELV, 8)
+    f_cat = F(NCBOLD, 11)
+    f_head = F(GEORGIA_B, 16)
+    f_why = F(GEORGIA, 10)
+    f_gridhead = F(GEORGIA_B, 13)
+    f_body = F(HELV, 10)
+    f_meta = F(HELV, 9)
     f_num = F(GEORGIA_B, 22)
-    f_numcap = F(HELV, 8)
-    f_tl = F(NCBOLD, 9)
-    f_also = F(HELV, 8)
+    f_numcap = F(HELV, 9)
+    f_tl = F(NCBOLD, 10)
+    f_also = F(HELV, 9)
     f_foot = F(HELV, 8)
     f_maplbl = F(NCBOLD, 9)
 
@@ -358,8 +357,8 @@ def main():
         d.ellipse([x + 8, ly + 8, x + 30, ly + 30], fill=RED, outline=WHITE, width=1)
         text(d, x + 15, ly + 12, str(num), F(NCBOLD, 12), WHITE)
         text(d, x + 12, ly + 80, beat, f_cat, RED)
-        draw_lines(d, x + 12, ly + 94, fit_lines(d, head, f_head, lw - 24, 2), f_head, INK, 18)
-        draw_lines(d, x + 12, ly + 132, fit_lines(d, body, f_body, lw - 24, 2), f_body, MUTED, 11)
+        draw_lines(d, x + 12, ly + 94, fit_lines(d, head, f_head, lw - 24, 2), f_head, INK, 20)
+        draw_lines(d, x + 12, ly + 135, fit_lines(d, body, f_body, lw - 24, 2), f_body, MUTED, 13)
         # WHY IT MATTERS
         whys = ["A test of term limits a decade after Jammeh fell.",
                 "A second US jet lost in the region raises the stakes.",
@@ -398,10 +397,10 @@ def main():
         d.ellipse([x + 6, y + 5, x + 22, y + 21], fill=AMBER, outline=WHITE, width=1)
         text(d, x + 11, y + 7, str(num), F(NCBOLD, 9), WHITE)
         text(d, x + 12, y + 34, beat, F(NCBOLD, 8), RED)
-        draw_lines(d, x + 12, y + 45, fit_lines(d, head, f_gridhead, gw - 24, 1), f_gridhead, INK, 14)
-        draw_lines(d, x + 12, y + 61, fit_lines(d, body, f_body, gw - 24, 2), f_body, MUTED, 11)
+        draw_lines(d, x + 12, y + 45, fit_lines(d, head, f_gridhead, gw - 24, 1), f_gridhead, INK, 15)
+        draw_lines(d, x + 12, y + 63, fit_lines(d, body, f_body, gw - 24, 2), f_body, MUTED, 13)
         text(d, x + 12, y + gh - 12, src, f_meta, MUTED)
-        tcol = {"CONFIRMED": GREEN, "OFFICIAL": NAVY, "TODAY": RED}[tag]
+        tcol = {"CONFIRMED": GREEN, "OFFICIAL": NAVY, "TODAY": RED, "REPORTED": MUTED}[tag]
         cw = d.textlength(tag, font=F(NCBOLD, 8)) + 12
         chip(d, x + gw - 12 - cw, y + gh - 15, tag, WHITE, tcol)
 
