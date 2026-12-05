@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261205/swiacademy/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/swiacademy/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-A deterministic 1024×1024 world-news broadsheet for make.fun bounty `news-image-20261205`, built from verified 5 December 2026 reporting.
+A deterministic 1024×1024 world-news broadsheet for make.fun bounty `news-image-20261205`, built from verified 5 December 2026 reporting. Serif masthead, three illustrated lead cards with "why it matters" notes, status chips, a UTC timeline, a pinned world map, and a date-check box listing what was left out.
 
 ## What this is
 
@@ -16,7 +16,7 @@ with no network and no randomness.
 ## Contents
 
 - `main.ts` — submission entrypoint (copies `entry.png` to `/output/entry.png`)
-- `entry.png` — the 1024×1024 broadsheet (~128 KB)
+- `entry.png` — the 1024×1024 broadsheet (~165 KB)
 - `build_entry.py` — deterministic image generator (Pillow, standard library)
 - `LICENSE` — MIT (OSI-approved)
 - `.makefun/owner.json` — wallet claim for make.fun account `budhiapr`
