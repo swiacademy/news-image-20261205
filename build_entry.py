@@ -48,8 +48,8 @@ GAMBIA = ("AFRICA · ELECTION", "Gambians vote as Barrow seeks a third term",
 HORMUZ = ("MIDDLE EAST · CONFLICT", "US F-16 down off Iran; pilot rescued",
           "The jet went down near the Strait of Hormuz; a US drone boat returned the pilot in good condition.",
           "Reuters · BBC")
-FORTHOOD = ("US · JUSTICE", "Fort Hood prepares first execution since 1961",
-            "The Supreme Court denied a final appeal Friday; ex-Maj. Nidal Hasan faces a firing squad.",
+FORTHOOD = ("US · JUSTICE", "Army sets execution date for Hasan",
+            "Ex-Maj. Nidal Hasan faces a firing squad after the Supreme Court denied a final appeal Friday.",
             "Reuters · AP")
 
 # region tag drives the WHERE IT HAPPENED panel (counts must sum to 26)
@@ -183,7 +183,7 @@ def scene_gambia(d, x, y, w, h):
         px = x + w * 0.52 + i * 17
         d.ellipse([px, y + 16, px + 10, y + 26], fill=INK)
         d.polygon([(px + 5, y + 26), (px - 1, y + 48), (px + 11, y + 48)], fill=INK)
-    text(d, x + 8, y + h - 12, "POLLS CLOSE 17:00 UTC", F(NCBOLD, 10), "#4a5a66")
+    text(d, x + 8, y + h - 12, "POLLS CLOSE 17:00", F(NCBOLD, 10), "#4a5a66")
 
 
 def scene_hormuz(d, x, y, w, h):
@@ -280,11 +280,11 @@ def main():
     f_mast = F(GEORGIA_B, 54)
     f_deck = F(NCBOLD, 14)
     f_cat = F(NCBOLD, 11)
-    f_head = F(GEORGIA_B, 20)
-    f_dek = F(HELV, 13)
+    f_head = F(GEORGIA_B, 22)
+    f_dek = F(HELV, 12)
     f_why = F(GEORGIA, 11)
-    f_gridhead = F(GEORGIA_B, 16)
-    f_griddek = F(HELV, 12)
+    f_gridhead = F(GEORGIA_B, 19)
+    f_griddek = F(HELV, 11)
     f_meta = F(HELV, 11)
     f_num = F(GEORGIA_B, 26)
     f_numcap = F(HELV, 11)
@@ -305,7 +305,7 @@ def main():
 
     # ---- masthead ----
     text(d, W // 2, 62, "Saturday 5 December 2026", f_mast, INK, anchor="ma")
-    deck = "F-16 down off Iran · Gambia votes · Fort Hood execution set · Bitcoin under $50k · 26 dead in China"
+    deck = "F-16 down off Iran · Gambia votes · Execution date set for Hasan · Bitcoin under $50k · 26 dead in China"
     text(d, W // 2, 124, deck, f_deck, RED, anchor="ma")
     line(d, pad, 146, W - pad, 146, INK, 2)
 
@@ -327,7 +327,7 @@ def main():
     lw = (W - 2 * pad - 2 * 12) // 3
     whys = ["Term-limit test after Jammeh fell.",
             "A second US jet lost in the region.",
-            "First US military execution in 65 years."]
+            "Execution date set for Hasan."]
     for i, ((beat, head, body, src), scene) in enumerate(
             zip((GAMBIA, HORMUZ, FORTHOOD), (scene_gambia, scene_hormuz, scene_courthouse))):
         x = pad + i * (lw + 12)
